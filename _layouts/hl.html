@@ -1,0 +1,94 @@
+---
+# Minimal layout modelled on a clean single-column academic site:
+# slim top nav, optional profile sidebar (front matter `profile: true`),
+# light/dark theme, "last updated" footer.
+---
+{% include base_path %}
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include seo.html %}
+  <script>
+    // Apply saved/system theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ base_path }}/assets/css/site.css">
+  <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-32x32.png" sizes="32x32">
+  <link rel="shortcut icon" href="{{ base_path }}/images/favicon.ico">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a class="navbar-brand" href="{{ base_path }}/">{{ site.author.name }}</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="navbar-links" id="nav-links">
+      {% for link in site.data.navigation.main %}
+        {% if link.url contains "://" %}{% assign href = link.url %}{% else %}{% assign href = link.url | prepend: base_path %}{% endif %}
+        <li><a href="{{ href }}"{% if page.url == link.url %} class="active"{% endif %}>{{ link.title }}</a></li>
+      {% endfor %}
+      <li><button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">☾</button></li>
+    </ul>
+  </nav>
+
+  <div class="page-container">
+    {% if page.profile %}
+    <div class="about-layout">
+      {% include hl-profile.html %}
+      <main class="about-content">
+        {{ content }}
+      </main>
+    </div>
+    {% else %}
+    <main class="page-content">
+      {% if page.title %}<h1 class="page-title">{{ page.title }}</h1>{% endif %}
+      {{ content }}
+    </main>
+    {% endif %}
+  </div>
+
+  <footer class="site-footer">
+    <p>Last updated {{ site.time | date: "%B %Y" }}.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      function icon() { toggle.textContent = root.getAttribute('data-theme') === 'dark' ? '☀' : '☾'; }
+      icon();
+      toggle.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        icon();
+      });
+      var burger = document.getElementById('hamburger');
+      var links = document.getElementById('nav-links');
+      burger.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        burger.setAttribute('aria-expanded', String(open));
+      });
+      document.querySelectorAll('.pub-abstract-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var body = document.getElementById(btn.getAttribute('aria-controls'));
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!open));
+          btn.classList.toggle('is-open', !open);
+          body.hidden = open;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

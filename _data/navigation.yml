@@ -1,16 +1,11 @@
-# The following is the order of the links in the header of the website.
-#
-# Changing the order here will adjust the order and you can also add additional
-# links. Removing a link prevents it from showing in the header, but does not
-# prevent it from being included in the site.
-
+# Links in the top nav, in order. `url` must match the page's permalink
+# so the current page gets highlighted.
 main:
-  - title: "Research"
-    url: /publications/
-
-  - title: "Teaching"
-    url: /teaching/    
-    
+  - title: "about"
+    url: /
   - title: "CV"
-    url: /files/JHcv.pdf
-
+    url: /cv/
+  - title: "research"
+    url: /publications/
+  - title: "teaching"
+    url: /teaching/

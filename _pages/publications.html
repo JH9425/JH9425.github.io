@@ -1,36 +1,25 @@
 ---
-layout: archive
+layout: hl
 title: "Research"
 permalink: /publications/
-author_profile: true
+redirect_from:
+  - /publication/2024-05-01-impact-large-depreciation
+  - /publication/2023_HV_geoseg
+  - /publication/2024_CH_bottled
+  - /publication/2024_H_bottledwater
+  - /publication/2024_HT_tot
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
 
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
+{% assign pubs = site.publications | sort: "order" %}
+{% for category in site.publication_category %}
+  {% assign in_cat = pubs | where: "category", category[0] %}
+  {% if in_cat.size > 0 %}
+    <h2 class="pub-section">{{ category[1].title }}</h2>
+    {% for post in in_cat %}
+      {% include publication-entry.html %}
     {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
+  {% endif %}
+{% endfor %}
 

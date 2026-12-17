@@ -1,0 +1,32 @@
+{% include base_path %}
+{% assign abstract = post.content | strip %}
+{% if post.paperurl %}
+  {% if post.paperurl contains "://" %}{% assign title_url = post.paperurl %}{% else %}{% assign title_url = post.paperurl | prepend: base_path %}{% endif %}
+{% elsif post.links and post.links.first %}
+  {% assign title_url = post.links.first.url %}
+{% else %}
+  {% assign title_url = nil %}
+{% endif %}
+{% assign abs_id = post.path | split: "/" | last | split: "." | first | slugify | prepend: "abs-" %}
+
+<article class="pub-entry">
+  <p class="pub-title">
+    {% if title_url %}<a href="{{ title_url }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}
+  </p>
+  {% if post.coauthors %}<p class="pub-authors">with {{ post.coauthors }}</p>{% endif %}
+  {% if post.status %}<p class="pub-status">{{ post.status }}</p>{% endif %}
+  {% if post.doi %}<p class="pub-doi">DOI: <a href="https://doi.org/{{ post.doi }}">{{ post.doi }}</a></p>{% endif %}
+
+  {% if abstract != "" or post.paperurl or post.slidesurl or post.links %}
+  <p class="pub-buttons">
+    {% if abstract != "" %}<button type="button" class="pub-btn pub-abstract-toggle" aria-expanded="false" aria-controls="{{ abs_id }}">Abstract</button>{% endif %}
+    {% if post.paperurl %}<a class="pub-btn" href="{% if post.paperurl contains '://' %}{{ post.paperurl }}{% else %}{{ base_path }}{{ post.paperurl }}{% endif %}">{{ post.paperlabel | default: "Paper" }}</a>{% endif %}
+    {% if post.slidesurl %}<a class="pub-btn" href="{% if post.slidesurl contains '://' %}{{ post.slidesurl }}{% else %}{{ base_path }}{{ post.slidesurl }}{% endif %}">Slides</a>{% endif %}
+    {% for link in post.links %}<a class="pub-btn" href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
+  </p>
+  {% endif %}
+
+  {% if abstract != "" %}
+  <div class="pub-abstract" id="{{ abs_id }}" hidden>{{ abstract }}</div>
+  {% endif %}
+</article>

@@ -24,9 +24,12 @@ author:
   avatar           : "image-2.png"
   name             : "Joris Hoste"
   pronouns         : # example: "she/her"  
-  bio              : "Postdoctoral researcher"
+  bio              : "British Academy Postdoctoral Fellow"
   location         : "Cambridge, UK"
-  employer         : "University of Cambridge"
+  employer         : "Faculty of Economics, University of Cambridge"
+  logo             : "cambridge-logo.jpg" # put the file in /images/; hidden until it exists
+  logo_url         : "https://www.econ.cam.ac.uk/"
+  repec            : # URL, e.g. https://ideas.repec.org/e/xxxxx.html
   uri              : # URL
   email            : "jh2524@cam.ac.uk" 
 
@@ -77,8 +80,10 @@ author:
 publication_category:
   working_papers:
     title: 'Working Papers'
-  manuscripts:
-    title: 'Journal Articles'    
+  published:
+    title: 'Publications'
+  wip:
+    title: 'Work in Progress'
 
 
 # Site Settings
@@ -209,10 +214,10 @@ kramdown:
 # These settings control the types of collections used by the template
 collections:
   teaching:
-    output: true
+    output: false # listed on /teaching/, no per-item pages
     permalink: /:collection/:path/
   publications:
-    output: true
+    output: false # papers are shown inline on /publications/, no per-paper pages
     permalink: /:collection/:path/
   portfolio:
     output: true

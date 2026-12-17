@@ -1,0 +1,32 @@
+{% include base_path %}
+{% assign a = site.author %}
+<aside class="profile-sidebar">
+  <img src="{{ base_path }}/images/{{ a.avatar }}" class="profile-photo" alt="{{ a.name }}">
+  <p class="profile-name">{{ a.name }}</p>
+  {% if a.bio %}<p class="profile-title">{{ a.bio }}</p>{% endif %}
+  {% if a.employer %}<p class="profile-affil">{{ a.employer }}</p>{% endif %}
+
+  {% comment %} Institution logo: shown only once the file exists in the repo. {% endcomment %}
+  {% if a.logo %}
+    {% assign logo_path = a.logo | prepend: "/images/" %}
+    {% assign logo_file = site.static_files | where: "path", logo_path | first %}
+    {% if logo_file %}
+      <a href="{{ a.logo_url }}" target="_blank" rel="noopener">
+        <img src="{{ base_path }}{{ logo_path }}" class="institution-logo" alt="{{ a.employer }}">
+      </a>
+    {% endif %}
+  {% endif %}
+
+  <hr class="profile-divider">
+
+  <div class="social-links">
+    {% if a.email %}<a class="social-btn" href="mailto:{{ a.email }}">✉ Email</a>{% endif %}
+    {% if a.googlescholar %}<a class="social-btn" href="{{ a.googlescholar }}" target="_blank" rel="noopener">Scholar</a>{% endif %}
+    {% if a.orcid %}<a class="social-btn" href="{{ a.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
+    {% if a.repec %}<a class="social-btn" href="{{ a.repec }}" target="_blank" rel="noopener">RePEc</a>{% endif %}
+    {% if a.github %}<a class="social-btn" href="https://github.com/{{ a.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+    {% if a.twitter %}<a class="social-btn" href="https://x.com/{{ a.twitter | remove: '@' }}" target="_blank" rel="noopener">X</a>{% endif %}
+    {% if a.bluesky %}<a class="social-btn" href="https://bsky.app/profile/{{ a.bluesky }}" target="_blank" rel="noopener">Bluesky</a>{% endif %}
+    {% if a.linkedin %}<a class="social-btn" href="https://www.linkedin.com/in/{{ a.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+  </div>
+</aside>
